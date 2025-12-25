@@ -1,0 +1,110 @@
+/* --- GLOBAL RESET (Very Important) --- */
+/* This ensures the website uses the full screen size */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* --- MAIN LAYOUT --- */
+/* We make the main container a Flex Column */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Minimum height is 100% of the viewport */
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+  /* This is the magic part: 'flex: 1' makes it take ALL remaining space */
+  flex: 1; 
+  width: 100%;
+  
+  /* Background Image Settings */
+  background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  
+  /* Layout for Text inside Hero */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Overlay to make text readable */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-title {
+  font-size: 3.5rem; /* Large text for PC */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 25px;
+}
+
+/* --- PRODUCT CARD STYLES --- */
+.product-card {
+  border-radius: 15px !important;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15) !important;
+}
+
+.price-tag {
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+/* Adjust text size for mobile phones */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+}
